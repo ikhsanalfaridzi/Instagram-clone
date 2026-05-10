@@ -9,22 +9,6 @@ use App\Models\User;
 
 class ChatController extends Controller
 {
-    // public function sendMessage(Request $request)
-    // {
-    //     $userMessage = $request->input('message');
-
-    //     // Kirim request ke server Node.js port 5000
-    //     $response = Http::post('http://localhost:5000/chat', [
-    //         'message' => $userMessage
-    //     ]);
-
-    //     $reply = $response->json()['reply'];
-
-    //     return response()->json([
-    //         'user' => $userMessage,
-    //         'reply' => $reply
-    //     ]);
-    // }
 
     public function openChat(User $user)
 {

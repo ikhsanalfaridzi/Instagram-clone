@@ -38,7 +38,7 @@ class ProfileController extends Controller
     // feed posts
     $posts = Post::latest()->paginate(10);
 
-    // stories: 1 post terbaru per user (sesuai logika kamu)
+    // stories: 1 post terbaru per user 
     $stories = Post::orderBy('created_at', 'desc')
         ->get()
         ->groupBy('user_id')
@@ -49,7 +49,7 @@ class ProfileController extends Controller
     // suggested users: ambil user yang bukan diri sendiri dan belum di-follow
     $currentUser = auth()->user();
 
-    // ambil id yang sudah di-follow (pakai relasi following di User model)
+    // ambil id yang sudah di-follow 
     $followingIds = $currentUser->following()->pluck('users.id')->toArray();
 
     // tambahkan id sendiri supaya nggak muncul
@@ -163,7 +163,7 @@ class ProfileController extends Controller
     }
 
     /**
- * Menampilkan halaman login DAN daftar akun yang diingat.
+ * Menampilkan halaman login dan daftar akun yang diingat.
  */
 public function showLogin()
 {
@@ -231,7 +231,7 @@ public function showPublicProfile(User $user) // <-- $user otomatis didapat dari
     $followers_list = $user->followers; // Ambil daftar follower user tsb
     $following_list = $user->following; // Ambil daftar following user tsb
 
-    // 3. Cek apakah KITA (user yg login) sudah mem-follow user ini
+    // 3. Cek apakah si (user yg login) sudah ngefollow user ini
     $isFollowing = auth()->user()->following()->where('following_user_id', $user->id)->exists();
 
     // 4. Kirim semua data ke view baru
@@ -257,12 +257,12 @@ public function showPublicProfile(User $user) // <-- $user otomatis didapat dari
         return redirect()->route('login'); // Arahkan kembali ke halaman login
     }
 
-    public function export(Request $request) // Pastikan nama method-nya 'exportData'
+    public function export(Request $request)
     {
         // 1. Dapatkan pengguna yang sedang login
         $user = Auth::user();
 
-        // 2. Kumpulkan semua data (Ini masih sama dan sudah benar)
+        // 2. Kumpulkan semua data )
         $posts = $user->posts()->select('posts.*')->get();
 
         $fileName = 'data-post_' . $user->name . '_' . now()->format('Y-m-d') . '.xlsx'; // Ganti jadi .xlsx

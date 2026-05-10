@@ -30,20 +30,18 @@
         </div>
     </div>
 
-    <!-- CHAT AREA -->
     <div class="flex-1 flex flex-col">
 
-        <!-- HEADER -->
+        
         <div id="chatHeader" class="p-4 border-b border-zinc-800 bg-zinc-900 font-semibold text-lg text-gray-200">
             Select a user to start chatting
         </div>
 
-        <!-- CHAT BOX -->
+        
         <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-3 bg-black">
-            <!-- Messages loaded here -->
         </div>
 
-        <!-- INPUT -->
+        
         <form id="chatForm" class="p-4 bg-zinc-900 border-t border-zinc-800 flex gap-3">
             <input 
                 type="text" 
